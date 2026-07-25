@@ -1,4 +1,15 @@
-import { Geist } from "next/font/google";
+import "../ui/global.css";
+import { manrope } from "../ui/fonts";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className={`${manrope.className} antialiased`}>{children}</body>
+    </html>
+  );
+}
 
