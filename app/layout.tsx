@@ -9,7 +9,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${manrope.className} antialiased bg-black`}>
+      <body className={`${manrope.className} antialiased bg-white`}>
         <Header />
         {children}
       </body>
