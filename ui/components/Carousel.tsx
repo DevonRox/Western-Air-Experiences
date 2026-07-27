@@ -39,14 +39,14 @@ export default function Carousel({ children }: CarouselProps) {
         <button
           onClick={() => scrollByCard(-1)}
           disabled={!canScrollPrev}
-          className="flex size-10 items-center justify-center rounded-full bg-gray-100 text-gray-400 disabled:cursor-not-allowed disabled:opacity-60 enabled:bg-gray-100 enabled:text-[#DA0C0C]"
+          className="flex size-10 items-center justify-center rounded-sm bg-gray-100 text-gray-400 disabled:cursor-not-allowed disabled:opacity-60 enabled:bg-gray-100 enabled:text-[#DA0C0C]"
         >
           <ArrowLeft className="size-4" />
         </button>
         <button
           onClick={() => scrollByCard(1)}
           disabled={!canScrollNext}
-          className="flex size-10 items-center justify-center rounded-full bg-gray-100 text-gray-400 disabled:cursor-not-allowed disabled:opacity-60 enabled:bg-[#DA0C0C]/90 enabled:text-white"
+          className="flex size-10 items-center justify-center rounded-sm bg-gray-100 text-gray-400 disabled:cursor-not-allowed disabled:opacity-60 enabled:bg-[#DA0C0C]/90 enabled:text-white"
         >
           <ArrowRight className="size-4" />
         </button>

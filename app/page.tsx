@@ -25,7 +25,7 @@ const stories = [
     id: 'Grand Bahama',
     image: '/freeport-home.png',
     imageAlt: 'Nassau',
-    name: 'Exuma',
+    name: 'Grand Bahama',
     description: "The Bahamas' second- largest city and Western Air's northern hub.",
     href: ''
   },
@@ -66,7 +66,7 @@ export default function HomePage() {
               Find Where We Fly
             </p>
             <p className="md:hidden text-[#8E8E93] font-semibold text-[16px]">
-              Welcome to Western Air's experiences/itinerary website, where you can plan vacations, trips, or getaways and seamlessly connect them to Western Air routes. Western Air connects you to the very best of the Bahamian archipelago. We are proud to serve nine destinations across the Bahamas.
+              Welcome to Western Air's experiences/itinerary website, where you can plan vacations, trips, or getaways and seamlessly connect them to Western Air routes.
             </p>
             <Link href='/destinations' className="inline-flex text-[#DA0C0C]  font-semibold items-center gap-0.5">
               Learn More
@@ -77,33 +77,33 @@ export default function HomePage() {
           </div>
           <div className="md:w-[50%]">
             <p className="hidden md:flex text-[#8E8E93] font-semibold text-[16px]">
-              Welcome to Western Air's experiences/itinerary website, where you can plan vacations, trips, or getaways and seamlessly connect them to Western Air routes.Western Air connects you to the very best of the Bahamian archipelago. Whether you're chasing world-class bonefishing on remote flats, pink-sand beaches in Eleuthera, the legendary swimming pigs of Exuma, or the boating paradise of Abaco — our routes put every island within easy reach. We are proud to serve nine destinations across the Bahamas.
+              Welcome to Western Air's experiences/itinerary website, where you can plan vacations, trips, or getaways and seamlessly connect them to Western Air routes.Western Air connects you to the very best of the Bahamian archipelago. Whether you're chasing world-class bonefishing on remote flats, pink-sand beaches in Eleuthera, the legendary swimming pigs of Exuma, or the boating paradise of Abaco — our routes put every island within easy reach. We provide access to all of it.
             </p>
           </div>
         </div>
       </section>
       <section className="grid grid-row-2 xl:px-40 px-6 mt-12 gap-2">
         <section className="grid grid-cols-2 gap-2 ">
-          <div className="relative">
+          <div className="relative transition-transform duration-300 hover:scale-[1.01]">
             <Image
               src="/home-plane.jpg"
               width={1568}
               height={1045}
               alt=''
-              className="size-full rounded-xs"
+              className="size-full rounded-xs "
             />
 
             <p className="absolute md:top-3 md:left-3 top-1.5 left-1 z-10 rounded-full px-2 py-1 xl:text-[26px] text-[22px] lg:text-lg font-bold text-white">
               Routes
             </p>
           </div>
-          <div className="relative">
+          <div className="relative transition-transform duration-300 hover:scale-[1.01]">
             <Image
               src="/beaches-2.jpg"
-              width={3840}
-              height={2560}
+              width={1680}
+              height={1121}
               alt=''
-              className="size-full object-cover rounded-xs"
+              className="size-full object-cover rounded-xs "
             />
 
             <p className="absolute md:top-3 md:left-3 top-1.5 left-1 z-10 rounded-full px-2 py-1 xl:text-[26px] text-[22px] lg:text-lg font-bold text-white">
@@ -113,26 +113,26 @@ export default function HomePage() {
         </section>
         <div className="grid grid-cols-2 gap-2">
           <div className="grid grid-cols-[2fr_3fr] gap-2">
-            <div className="relative">
+            <div className="relative transition-transform duration-300 hover:scale-[1.01]">
               <Image
                 src="/home-fun.jpg"
                 width={3091}
                 height={4636}
                 alt=''
-                className="w-full h-auto rounded-xs"
+                className="w-full h-auto rounded-xs "
               />
 
               <p className="absolute md:top-3 md:left-3 top-1.5 left-1 z-10 rounded-full px-2 py-1 xl:text-[26px] text-[22px] lg:text-lg font-bold text-white">
                 Fun
               </p>
             </div>
-            <div className="relative">
+            <div className="relative transition-transform duration-300 hover:scale-[1.01]">
               <Image
-                src="/home-romance.jpg"
-                width={3958}
-                height={2652}
+                src="/home-romance-2.jpg"
+                width={1680}
+                height={1121}
                 alt=''
-                className="size-full object-cover rounded-xs"
+                className="size-full object-cover rounded-xs "
               />
 
               <p className="absolute md:top-1.5 md:left-3 top-1.5 left-1 z-10 rounded-full px-2 py-1 xl:text-[26px] text-[22px] lg:text-lg font-bold text-white">
@@ -141,26 +141,26 @@ export default function HomePage() {
             </div>
           </div>
           <div className="grid grid-cols-[2fr_3fr] gap-2">
-            <div className="relative">
+            <div className="relative transition-transform duration-300 hover:scale-[1.01]">
               <Image
                 src="/home-adventure.png"
                 width={1568}
                 height={1045}
                 alt=''
-                className="size-full rounded-xs"
+                className="size-full rounded-xs "
               />
 
               <p className="absolute md:top-3 md:left-3 top-1.5 left-1 z-10 rounded-full px-2 py-1 xl:text-[26px] text-[22px] lg:text-lg font-bold text-white">
                 Adventure
               </p>
             </div>
-            <div className="relative">
+            <div className="relative transition-transform duration-300 hover:scale-[1.01]">
               <Image
                 src="/home-food.jpg"
                 width={1568}
                 height={1045}
                 alt=''
-                className="size-full object-cover rounded-xs"
+                className="size-full object-cover rounded-xs "
               />
 
               <p className="absolute md:top-3 md:left-3 top-1.5 left-1 z-10 rounded-full px-2 py-1 xl:text-[26px] text-[22px] lg:text-lg font-bold text-white">
@@ -264,10 +264,10 @@ export default function HomePage() {
         </div>
 
       </section>
-      <section className="flex flex-col mt-20 xl:px-40 md:px-10 px-6 gap-20">
+      <section className="flex flex-col mt-20 xl:px-40 md:px-10 px-6 gap-15">
         <div className="flex justify-between flex-col md:flex-row md:items-center">
-          <div className="flex flex-col md:w-[55%] gap-2">
-            <p className="font-semibold xl:text-[40px] md:text-[24px] flex leading-tight text-[20px]">
+          <div className="flex flex-col md:w-[45%] gap-4">
+            <p className="font-semibold xl:text-[30px] md:text-[24px] flex leading-tight text-[20px]">
               Plan your vacations and connect them seamlessly with Western Air routes
             </p>
             <p className="md:hidden text-[#8E8E93] font-semibold text-[16px]">
@@ -279,10 +279,11 @@ export default function HomePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
               </svg>
             </Link>
+
           </div>
-          <div className="md:w-[42%]">
+          <div className="md:w-[48%]">
             <p className="hidden md:flex text-[#8E8E93] font-semibold text-[16px]">
-              Western Air connects you to the very best of the Bahamian archipelago. Whether you're chasing world-class bonefishing on remote flats, pink-sand beaches in Eleuthera, the legendary swimming pigs of Exuma, or the boating paradise of Abaco — our routes put every island within easy reach. We are proud to serve nine destinations across the Bahamas.
+              Western Air connects you to the very best of the Bahamian archipelago. We are proud to serve nine destinations across the Bahamas.
             </p>
           </div>
         </div>
