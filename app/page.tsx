@@ -280,7 +280,7 @@ export default function HomePage() {
               </svg>
             </Link>
           </div>
-          <div className="md:w-[30%]">
+          <div className="md:w-[42%]">
             <p className="hidden md:flex text-[#8E8E93] font-semibold text-[16px]">
               Western Air connects you to the very best of the Bahamian archipelago. Whether you're chasing world-class bonefishing on remote flats, pink-sand beaches in Eleuthera, the legendary swimming pigs of Exuma, or the boating paradise of Abaco — our routes put every island within easy reach. We are proud to serve nine destinations across the Bahamas.
             </p>
