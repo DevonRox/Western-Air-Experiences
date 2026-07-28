@@ -1,5 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { montserrat } from '../../ui/fonts';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 
 export default function DestinationsPage() {
   return (
@@ -10,11 +19,127 @@ export default function DestinationsPage() {
           width={5359}
           height={3570}
           alt=''
-          className="max-h-[1330px] w-full object-cover"
+          className="max-h-[900px] w-full object-cover"
         />
         <div className="absolute inset-0 z-10 flex flex-col justify-center px-12 text-white items-center gap-4">
-          <h1 className="font-extrabold md:text-[48px] sm:text-[32px] text-[28px] drop-shadow-md/40 text-center leading-tight">See all of our <br /> Travel Destinations</h1>
+          <h1 className="font-extrabold md:text-[48px] sm:text-[32px] text-[28px] drop-shadow-md/40 text-center leading-tight"><span className="font-[montserrat] font-bold text-[28px]">SEE ALL OF OUR</span> <br /> Travel Destinations</h1>
         </div>
+      </section>
+      <section className="mt-15 xl:px-40 md:px-10 px-6 font-semibold">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink render={<Link href="/" />}>Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink render={<Link href="/destinations" />}>
+                Destinations
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </section>
+      <section className="grid gap-4 gap-y-6 xl:px-40 md:px-10 px-6 justify-items-center grid-cols-2 xl:grid-cols-4 sm:grid-cols-3 mt-8 mb-10">
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/bimini.jpg"
+            alt=''
+            width={2808}
+            height={3638}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex items-center -translate-x-1/2 left-1/2 top-[5%] text-white font-bold text-[24px] font-[montserrat]">Bimini</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/nassau.jpg"
+            alt=''
+            width={2808}
+            height={3638}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex items-center -translate-x-1/2 left-1/2 top-[5%] text-white font-bold text-[24px] font-[montserrat]">Nassau</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/exuma.jpg"
+            alt=''
+            width={2808}
+            height={3638}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">The Exumas</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/freeport3.jpg"
+            alt=''
+            width={1050}
+            height={1575}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">Grand Bahama</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/abaco-desti.jpg"
+            alt=''
+            width={1050}
+            height={1575}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">Abaco</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/andros2.jpg"
+            alt=''
+            width={1050}
+            height={1575}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">Andros</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/eleuthera3.jpg"
+            alt=''
+            width={1050}
+            height={1575}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">Eleuthera</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/catIsland.jpg"
+            alt=''
+            width={1050}
+            height={1575}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">Cat Island</figcaption>
+        </figure>
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+          <Image
+            src="/destinations/fortLauderdale.jpg"
+            alt=''
+            width={1050}
+            height={1575}
+            className="size-full rounded-sm object-cover"
+          />
+
+          <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">Fort Lauderdale</figcaption>
+        </figure>
       </section>
     </main>
   )
