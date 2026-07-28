@@ -28,7 +28,7 @@ export default function StoryCard({
           sizes="320px"
         />
         <div className="absolute bottom-0 left-0 flex items-center gap-2 p-5 text-white">
-          <span className="text-lg font-semibold">{name}</span>
+          <span className="text-lg font-bold">{name}</span>
         </div>
       </div>
 
