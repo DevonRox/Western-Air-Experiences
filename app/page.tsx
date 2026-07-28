@@ -37,12 +37,53 @@ const stories = [
     description: "Pink Sand, Glass Windows & Pineapple Country",
     href: ''
   },
+  {
+    id: 'Abaco',
+    image: '/abaco-4.jpg',
+    imageAlt: 'Aerial shot of a boat floating in the turquoise waters of the Bahamas',
+    name: 'Abaco',
+    description: 'World-renowned as a premier boating, sailing, and fishing paradise.',
+    href: ''
+  },
+  {
+    id: 'Bimini',
+    image: '/bimini-2.jpg',
+    imageAlt: 'Stunning aerial view of Bimini lighthouse surrounded by turquoise ocean waters,',
+    name: 'Bimini',
+    description: 'The closest Bahamian island to the United States. Famous as the Sport Fishing Capital of the World.',
+    href: ''
+  },
+  {
+    id: 'Andros',
+    image: '/androsHome.jpg',
+    imageAlt: 'Aerial shot of Caerula Mar Club on South Andros Island',
+    name: 'Andros',
+    description: "The blue hole capital of the planet, and home to the world's third- largest barrier reef.",
+    href: ''
+  },
+  {
+    id: 'Cat Island',
+    image: '/catIsland-home.jpg',
+    imageAlt: '',
+    name: 'Cat Island',
+    description: "Home to the highest point in The Bahamas-Mount Alvernia at 206 feet above sea level",
+    href: ''
+  },
+  {
+    id: 'Fort-Lauderdale',
+    image: '/ft-home2.jpg',
+    imageAlt: 'Aerial view of a Fort Lauderdale beach on a busy day',
+    name: 'Fort Lauderdale',
+    description: "A major coastal city in Florida, known as the Venice of America",
+    href: ''
+  },
+
 ]
 
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="mb-10">
       <section className="relative">
         <Image
           src="/homepage-hero.jpg"
@@ -77,7 +118,7 @@ export default function HomePage() {
           </div>
           <div className="md:w-[50%]">
             <p className="hidden md:flex text-[#8E8E93] font-semibold text-[16px]">
-              Welcome to Western Air's experiences/itinerary website, where you can plan vacations, trips, or getaways and seamlessly connect them to Western Air routes.Western Air connects you to the very best of the Bahamian archipelago. Whether you're chasing world-class bonefishing on remote flats, pink-sand beaches in Eleuthera, the legendary swimming pigs of Exuma, or the boating paradise of Abaco — our routes put every island within easy reach. We provide access to all of it.
+              Welcome to Western Air's experiences/itinerary website, where you can plan vacations, trips, or getaways and seamlessly connect them to Western Air routes. Whether you're chasing world-class bonefishing on remote flats, pink-sand beaches in Eleuthera, the legendary swimming pigs of Exuma, or the boating paradise of Abaco — our routes put every island within easy reach. We provide access to all of it.
             </p>
           </div>
         </div>
@@ -264,7 +305,7 @@ export default function HomePage() {
         </div>
 
       </section>
-      <section className="flex flex-col mt-20 xl:px-40 md:px-10 px-6 gap-15">
+      <section className="flex flex-col mt-20 xl:px-40 md:px-10 px-6">
         <div className="flex justify-between flex-col md:flex-row md:items-center">
           <div className="flex flex-col md:w-[45%] gap-4">
             <p className="font-semibold xl:text-[30px] md:text-[24px] flex leading-tight text-[20px]">
@@ -287,13 +328,14 @@ export default function HomePage() {
             </p>
           </div>
         </div>
-        <div>
-          <Carousel>
-            {stories.map((story) => (
-              <StoryCard key={story.id} {...story} />
-            ))}
-          </Carousel>
-        </div>
+
+      </section>
+      <section className="mt-15 xl:pl-40 md:pl-10 pl-6">
+        <Carousel>
+          {stories.map((story) => (
+            <StoryCard key={story.id} {...story} />
+          ))}
+        </Carousel>
       </section>
     </main>
   );

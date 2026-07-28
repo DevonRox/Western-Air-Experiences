@@ -1,6 +1,7 @@
 import "../ui/global.css";
 import { manrope } from "../ui/fonts";
 import Header from "../ui/components/Header"
+import Footer from "../ui/components/Footer"
 
 export default function RootLayout({
   children,
@@ -9,9 +10,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${manrope.className} antialiased bg-white pb-250`}>
+      <body className={`${manrope.className} antialiased bg-white`}>
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

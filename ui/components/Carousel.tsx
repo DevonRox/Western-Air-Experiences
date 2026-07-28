@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
 type CarouselProps = {
   children: React.ReactNode;
@@ -11,53 +10,78 @@ const CARD_GAP = 24; // must match the track's gap-6 class (6 * 4px = 24px)
 
 export default function Carousel({ children }: CarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [totalDots, setTotalDots] = useState(1);
 
-  function updateArrowState() {
+  function getStep() {
+    const firstCard = trackRef.current?.firstElementChild as HTMLElement | null;
+    const cardWidth = firstCard?.clientWidth ?? 0;
+    return cardWidth + CARD_GAP;
+  }
+
+  // how many scroll increments it takes to go from the start to the furthest
+  // possible scroll position, given the current viewport/card widths
+  function getStepsToEnd() {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const step = getStep();
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    return step > 0 ? Math.ceil(maxScroll / step) : 0;
+  }
+
+  function updateTotalDots() {
+    setTotalDots(getStepsToEnd() + 1);
+  }
+
+  function updateActiveIndex() {
     const track = trackRef.current;
     if (!track) return;
-    setCanScrollPrev(track.scrollLeft > 0);
-    setCanScrollNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
+    const step = getStep();
+    const index = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+    setActiveIndex(Math.min(Math.max(index, 0), getStepsToEnd()));
   }
 
   useEffect(() => {
-    updateArrowState();
-  }, []);
-
-  function scrollByCard(direction: 1 | -1) {
     const track = trackRef.current;
     if (!track) return;
-    const firstCard = track.firstElementChild as HTMLElement | null;
-    const cardWidth = firstCard?.clientWidth ?? 0;
-    track.scrollBy({ left: direction * (cardWidth + CARD_GAP), behavior: "smooth" });
+
+    function sync() {
+      updateTotalDots();
+      updateActiveIndex();
+    }
+
+    const observer = new ResizeObserver(sync);
+    observer.observe(track);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function scrollToIndex(index: number) {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollTo({ left: index * getStep(), behavior: "smooth" });
   }
 
   return (
-    <div className="relative">
-      <div className="absolute -top-16 right-0 flex gap-2">
-        <button
-          onClick={() => scrollByCard(-1)}
-          disabled={!canScrollPrev}
-          className="flex size-10 items-center justify-center rounded-sm bg-gray-100 text-gray-400 disabled:cursor-not-allowed disabled:opacity-60 enabled:bg-gray-100 enabled:text-[#DA0C0C]"
-        >
-          <ArrowLeft className="size-4" />
-        </button>
-        <button
-          onClick={() => scrollByCard(1)}
-          disabled={!canScrollNext}
-          className="flex size-10 items-center justify-center rounded-sm bg-gray-100 text-gray-400 disabled:cursor-not-allowed disabled:opacity-60 enabled:bg-[#DA0C0C]/90 enabled:text-white"
-        >
-          <ArrowRight className="size-4" />
-        </button>
-      </div>
-
+    <div>
       <div
         ref={trackRef}
-        onScroll={updateArrowState}
-        className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onScroll={updateActiveIndex}
+        className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none pr-6"
       >
         {children}
+      </div>
+
+      <div className="mt-6 flex justify-center gap-2">
+        {Array.from({ length: totalDots }).map((_, index) => (
+          <button
+            key={index}
+            onClick={() => scrollToIndex(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            className={`h-2 rounded-full transition-all ${index === activeIndex ? "w-6 bg-[#DA0C0C]" : "w-2 bg-gray-300"
+              }`}
+          />
+        ))}
       </div>
     </div>
   );
