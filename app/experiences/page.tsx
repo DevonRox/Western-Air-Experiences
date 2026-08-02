@@ -25,7 +25,7 @@ const adventure = [
   },
   {
     id: "activity2",
-    image: "/experiences/diving.jpg",
+    image: "/experiences/diving2.jpg",
     imageAlt: "Two friends snorkeling in The Bahamas",
     eyebrow: "Adventure",
     heading: "Diving",
@@ -34,7 +34,7 @@ const adventure = [
   },
   {
     id: "activity3",
-    image: "/experiences/statue.jpg",
+    image: "/experiences/statueCropped.jpg",
     imageAlt: "Ocean atlas statue in The Bahamas",
     eyebrow: "Adventure",
     heading: "World’s largest underwater statue",
@@ -46,6 +46,15 @@ const adventure = [
 const romance = [
   {
     id: "romance1",
+    image: "/experiences/honeymoon.jpg",
+    imageAlt: "Couple enjoying a soothing spa in The Bahamas",
+    eyebrow: "Romance",
+    heading: "Honeymoon in Paradise",
+    description: "Escape into a world of shared luxury and deep relaxation at ESPA Baha Mar, a stunning sanctuary specifically designed to elevate your romantic getaway. Set against sweeping views of the turquoise ocean, this world-class oasis offers couples a serene retreat from the energy of the resort. ",
+    href: ""
+  },
+  {
+    id: "romance2",
     image: "/experiences/espa.jpg",
     imageAlt: "Couple enjoying a soothing spa in The Bahamas",
     eyebrow: "Romance",
@@ -62,6 +71,15 @@ const culture = [
     imageAlt: "Junkanoo in The Bahamas",
     eyebrow: "Food & Culture",
     heading: "Junkanoo on Bay Street",
+    description: "Escape into a world of shared luxury and deep relaxation at ESPA Baha Mar, a stunning sanctuary specifically designed to elevate your romantic getaway. Set against sweeping views of the turquoise ocean, this world-class oasis offers couples a serene retreat from the energy of the resort. ",
+    href: ""
+  },
+  {
+    id: "food1",
+    image: "/experiences/fishfry.webp",
+    imageAlt: "Junkanoo in The Bahamas",
+    eyebrow: "Food & Culture",
+    heading: "Visit the Fish Fry",
     description: "Escape into a world of shared luxury and deep relaxation at ESPA Baha Mar, a stunning sanctuary specifically designed to elevate your romantic getaway. Set against sweeping views of the turquoise ocean, this world-class oasis offers couples a serene retreat from the energy of the resort. ",
     href: ""
   }
@@ -98,17 +116,17 @@ export default function Experiences() {
           </BreadcrumbList>
         </Breadcrumb>
       </section>
-      <section className="xl:px-40 md:px-10 px-6 mb-30 mt-10">
+      <section className="xl:px-40 md:px-10 px-12 mb-25 mt-10">
         <Carousel2>
           {adventure.map((exp) => (
             <ExperienceSlide key={exp.id} {...exp} />
           ))}
         </Carousel2>
       </section>
-      <section className=" xl:px-40 md:px-20 px-12 mb-35">
+      <section className=" xl:px-40 md:px-20 px-12 mb-30">
         <Carousel3 slides={romance} />
       </section>
-      <section className="xl:px-40 md:px-10 px-6 mb-25">
+      <section className="xl:px-40 md:px-10 px-12 mb-25">
         <Carousel2>
           {culture.map((exp) => (
             <ExperienceSlide key={exp.id} {...exp} />

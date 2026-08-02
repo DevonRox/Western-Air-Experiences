@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { montserrat } from '../../ui/fonts';
+import { manrope } from '../../ui/fonts';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -50,7 +50,7 @@ export default function DestinationsPage() {
             className="size-full rounded-sm object-cover mb-2"
           />
 
-          <div className="flex flex-col gap-2 text-black font-semibold text-[16px] font-[montserrat]">
+          <div className="flex flex-col gap-2 text-black font-bold text-[16px]">
             3-day Retreat in the Exuma Sound
 
             <div className="inline-flex">
@@ -73,7 +73,7 @@ export default function DestinationsPage() {
             className="size-full rounded-sm object-cover mb-2"
           />
 
-          <div className="flex flex-col gap-2 text-black font-semibold text-[16px] font-[montserrat]">
+          <div className="flex flex-col gap-2 text-black font-bold text-[16px]">
             Sail through stunning Abaco Cays: Boat Trip
 
             <div className="inline-flex">
@@ -96,7 +96,7 @@ export default function DestinationsPage() {
             className="size-full rounded-sm object-cover mb-2"
           />
 
-          <div className="flex flex-col gap-2 text-black font-semibold text-[16px] font-[montserrat]">
+          <div className="flex flex-col gap-2 text-black font-bold text-[16px]">
             Nature and Cave Exploration in Lucayan National Park
 
             <div className="inline-flex">
@@ -119,7 +119,7 @@ export default function DestinationsPage() {
             className="size-full rounded-sm object-cover mb-2"
           />
 
-          <div className="flex flex-col gap-2 text-black font-semibold text-[16px] font-[montserrat]">
+          <div className="flex flex-col gap-2 text-black font-bold text-[16px]">
             Experience the Heart of The Bahamas
 
             <div className="inline-flex">
@@ -142,7 +142,7 @@ export default function DestinationsPage() {
             className="size-full rounded-sm object-cover mb-2"
           />
 
-          <div className="flex flex-col gap-2 text-black font-semibold text-[16px] font-[montserrat]">
+          <div className="flex flex-col gap-2 text-black font-bold text-[16px]">
             Weekend Climb to the top of The Bahamas
 
             <div className="inline-flex">
@@ -165,7 +165,7 @@ export default function DestinationsPage() {
             className="size-full rounded-sm object-cover mb-2"
           />
 
-          <div className="flex flex-col gap-2 text-black font-semibold text-[16px] font-[montserrat]">
+          <div className="flex flex-col gap-2 text-black font-bold text-[16px]">
             3-day Diver's Paradise in Andros Blue Holes
 
             <div className="inline-flex">
@@ -188,7 +188,7 @@ export default function DestinationsPage() {
             className="size-full rounded-sm object-cover mb-2"
           />
 
-          <div className="flex flex-col gap-2 text-black font-semibold text-[16px] font-[montserrat]">
+          <div className="flex flex-col gap-2 text-black font-bold text-[16px]">
             Your Perfect Weekend On Bimini's Open Water
 
             <div className="inline-flex">

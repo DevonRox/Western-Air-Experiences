@@ -1,8 +1,14 @@
+"use client";
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from "@/components/ui/button"
+import { useState } from 'react';
+import NavMenu from './NavMenu';
 
 export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <>
       <header className="flex items-center lg:justify-around z-50 inset-x-0 top-4 absolute justify-between px-12">
@@ -33,7 +39,7 @@ export default function Header() {
               Create a trip
             </Button>
           </div>
-          <button className="lg:hidden p-2">
+          <button onClick={() => setIsMenuOpen(true)} className="lg:hidden p-2">
             <Image
               src="/hamburger-menu.png"
               alt="Hamburger menu for mobile screens"
@@ -44,6 +50,8 @@ export default function Header() {
         </div>
 
       </header>
+
+      <NavMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </>
   )
 }

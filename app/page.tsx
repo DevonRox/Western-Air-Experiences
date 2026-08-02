@@ -248,7 +248,7 @@ export default function HomePage() {
         </div>
 
       </section>
-      <section className="grid sm:grid-cols-3 row: 3 justify-items-stretch gap-4 px-6 mt-10 xl:px-40">
+      <section className="grid sm:grid-cols-3 grid-cols-2 justify-items-stretch gap-4 px-6 mt-10 xl:px-40">
         <div className="flex flex-col gap-2">
           <Image
             src="/home-svg-1.svg"

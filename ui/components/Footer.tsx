@@ -70,7 +70,7 @@ function FooterColumn({ heading, links }: { heading: string; links: { label: str
 
 export default function Footer() {
   return (
-    <footer className="border-t border-black/10">
+    <footer className="bg-gray-100/75">
       <div className="flex flex-col gap-12 px-6 py-16 md:flex-row md:justify-between md:px-10 lg:px-40">
         <div className="flex flex-col gap-6">
           <Link href="/">

@@ -66,20 +66,20 @@ export default function Carousel2({ children, reverse = false }: Carousel2Props)
         </div>
 
         <div
-          className={`absolute left-1/2 top-1/2 z-10 hidden -translate-y-1/2 items-center gap-1 rounded-full bg-white p-2 shadow-md lg:flex ${reverse ? "" : "-translate-x-full"
+          className={`absolute left-1/2 top-1/2 z-10 hidden -translate-y-1/2 items-center gap-1 rounded-full bg-white p-2 shadow-sm lg:flex ${reverse ? "" : "-translate-x-full"
             }`}
         >
           <button
             onClick={() => goTo(activeIndex - 1)}
             aria-label="Previous slide"
-            className="flex size-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+            className="flex size-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-red-50 hover:text-[#DA0C0C] active:bg-red-100"
           >
             <ArrowLeft className="size-4" />
           </button>
           <button
             onClick={() => goTo(activeIndex + 1)}
             aria-label="Next slide"
-            className="flex size-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+            className="flex size-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-red-50 hover:text-[#DA0C0C] active:bg-red-100"
           >
             <ArrowRight className="size-4" />
           </button>
