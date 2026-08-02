@@ -54,11 +54,11 @@ const experienceLinks: { label: string; href: string }[] = [];
 function FooterColumn({ heading, links }: { heading: string; links: { label: string; href: string }[] }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm font-medium text-gray-400">{heading}</p>
+      <p className="text-sm font-semibold text-gray-400">{heading}</p>
       <ul className="flex flex-col gap-3">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-sm font-semibold font-medium text-black hover:text-gray-600">
+            <Link href={link.href} className="text-sm font-semibold text-black hover:text-gray-600">
               {link.label}
             </Link>
           </li>

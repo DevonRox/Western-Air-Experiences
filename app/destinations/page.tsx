@@ -21,11 +21,11 @@ export default function DestinationsPage() {
           alt=''
           className="max-h-[900px] w-full object-cover"
         />
-        <div className="absolute inset-0 z-10 flex flex-col justify-center px-12 text-white items-center gap-4">
-          <h1 className="font-extrabold md:text-[48px] sm:text-[32px] text-[28px] drop-shadow-md/40 text-center leading-tight"><span className="font-[montserrat] font-bold text-[28px]">SEE ALL OF OUR</span> <br /> Travel Destinations</h1>
+        <div className="absolute inset-0 z-10 translate-y-1/12 flex flex-col justify-center px-12 text-white items-center gap-4">
+          <h1 className="font-extrabold md:text-[54px] sm:text-[42px] text-[28px] drop-shadow-md/40 text-center leading-tight"><span className="font-[montserrat] font-bold sm:text-[28px] text-[20px]">SEE ALL OF OUR</span> <br /> Travel Destinations</h1>
         </div>
       </section>
-      <section className="mt-15 xl:px-40 md:px-10 px-6 font-semibold">
+      <section className="mt-15 xl:px-20 md:px-10 px-6 font-semibold">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -40,7 +40,7 @@ export default function DestinationsPage() {
           </BreadcrumbList>
         </Breadcrumb>
       </section>
-      <section className="grid gap-4 gap-y-6 xl:px-40 md:px-10 px-6 justify-items-center grid-cols-2 xl:grid-cols-4 sm:grid-cols-3 mt-8 mb-10">
+      <section className="grid gap-4 gap-y-6 xl:px-20 md:px-10 px-6 justify-items-center grid-cols-2 xl:grid-cols-4 sm:grid-cols-3 mt-8 mb-10">
         <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
           <Image
             src="/destinations/bimini.jpg"
@@ -107,7 +107,7 @@ export default function DestinationsPage() {
 
           <figcaption className="absolute flex inset-x-0 justify-center top-[5%] text-white font-bold text-[24px] font-[montserrat]">Andros</figcaption>
         </figure>
-        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
+        <figure className="relative w-full lg:max-h-[450px] md:max-h-[375px] max-h-[375px] transition-transform duration-300 hover:scale-[1.02]">
           <Image
             src="/destinations/eleuthera3.jpg"
             alt=''
