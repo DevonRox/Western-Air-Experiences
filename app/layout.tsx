@@ -2,6 +2,8 @@ import "../ui/global.css";
 import { manrope } from "../ui/fonts";
 import Header from "../ui/components/Header"
 import Footer from "../ui/components/Footer"
+import { TripProvider } from "../ui/context/TripContext";
+import TripPlannerOverlay from "../ui/components/TripPlannerOverlay";
 
 export default function RootLayout({
   children,
@@ -11,9 +13,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${manrope.className} antialiased bg-white`}>
-        <Header />
-        {children}
-        <Footer />
+        <TripProvider>
+          <Header />
+          {children}
+          <Footer />
+          <TripPlannerOverlay />
+        </TripProvider>
       </body>
     </html>
   );

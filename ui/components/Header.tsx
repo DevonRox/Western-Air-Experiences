@@ -5,9 +5,11 @@ import Image from 'next/image';
 import { Button } from "@/components/ui/button"
 import { useState } from 'react';
 import NavMenu from './NavMenu';
+import { useTripContext } from '../context/TripContext'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { open } = useTripContext();
 
   return (
     <>
@@ -35,7 +37,7 @@ export default function Header() {
         </nav>
         <div className="inline-flex gap-2">
           <div className="hidden md:block">
-            <Button className="bg-white text-[13px] size-md text-black py-5 px-6 font-semibold">
+            <Button onClick={open} className="bg-white text-[13px] size-md text-black py-5 px-6 font-semibold">
               Create a trip
             </Button>
           </div>

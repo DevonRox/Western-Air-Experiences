@@ -3,83 +3,10 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button"
 import Carousel from "../ui/components/Carousel";
 import StoryCard from "../ui/components/StoryCard";
-import { Search } from "lucide-react";
+import HeroSearch from "../ui/components/HeroSearch";
+import { destinations } from "../lib/data/destinations";
 
-const stories = [
-  {
-    id: 'Nassau',
-    image: '/nassau-home.png',
-    imageAlt: 'Nassau',
-    name: 'Nassau',
-    description: 'Capital of The Bahamas; home to ~74% of the national population.',
-    href: ''
-  },
-  {
-    id: 'Exuma',
-    image: '/exuma-home.png',
-    imageAlt: 'Exuma',
-    name: 'Exuma',
-    description: "A chain of 365 islands and cays with waters 'visible from outer space.'",
-    href: ''
-  },
-  {
-    id: 'Grand Bahama',
-    image: '/freeport-home.png',
-    imageAlt: 'Nassau',
-    name: 'Grand Bahama',
-    description: "The Bahamas' second- largest city and Western Air's northern hub.",
-    href: ''
-  },
-  {
-    id: 'Eleuthera',
-    image: '/eleuthera-home.png',
-    imageAlt: 'Eleuthera',
-    name: 'Eleuthera',
-    description: "Pink Sand, Glass Windows & Pineapple Country",
-    href: ''
-  },
-  {
-    id: 'Abaco',
-    image: '/abaco-4.jpg',
-    imageAlt: 'Aerial shot of a boat floating in the turquoise waters of the Bahamas',
-    name: 'Abaco',
-    description: 'World-renowned as a premier boating, sailing, and fishing paradise.',
-    href: ''
-  },
-  {
-    id: 'Bimini',
-    image: '/bimini-2.jpg',
-    imageAlt: 'Stunning aerial view of Bimini lighthouse surrounded by turquoise ocean waters,',
-    name: 'Bimini',
-    description: 'The closest Bahamian island to the United States. Famous as the Sport Fishing Capital of the World.',
-    href: ''
-  },
-  {
-    id: 'Andros',
-    image: '/androsHome.jpg',
-    imageAlt: 'Aerial shot of Caerula Mar Club on South Andros Island',
-    name: 'Andros',
-    description: "The blue hole capital of the planet, and home to the world's third- largest barrier reef.",
-    href: ''
-  },
-  {
-    id: 'Cat Island',
-    image: '/catIsland-home.jpg',
-    imageAlt: '',
-    name: 'Cat Island',
-    description: "Home to the highest point in The Bahamas-Mount Alvernia at 206 feet above sea level",
-    href: ''
-  },
-  {
-    id: 'Fort-Lauderdale',
-    image: '/ft-home2.jpg',
-    imageAlt: 'Aerial view of a Fort Lauderdale beach on a busy day',
-    name: 'Fort Lauderdale',
-    description: "A major coastal city in Florida, known as the Venice of America",
-    href: ''
-  },
 
-]
 
 
 export default function HomePage() {
@@ -95,15 +22,7 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 z-10 flex flex-col justify-center px-12 text-white items-center gap-4">
           <h1 className="font-extrabold md:text-[48px] sm:text-[32px] text-[28px] drop-shadow-md/40 text-center leading-tight">Explore The Bahama Islands <br /> with Western Air</h1>
-          <div className="hidden sm:block relative w-full lg:max-w-xl md:max-w-lg max-w-xs">
-            <label htmlFor="hero-search" className="sr-only">Search</label>
-            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-            <input
-              id="hero-search"
-              type="text"
-              placeholder="Tell us what you're looking for..."
-              className="flex bg-white/25 font-inherit shadow-sm/15 border-none w-full rounded-2xl py-3 pl-11 pr-6 xl:py-4 placeholder:text-gray-400 text-[13px] font-semibold" />
-          </div>
+          <HeroSearch />
         </div>
       </section>
       <section className="mt-10 xl:px-40 md:px-10 px-6">
@@ -280,12 +199,12 @@ export default function HomePage() {
             <span className="font-bold">Want to learn more?</span>  <br />Click here to learn about Western Air's operations.
           </p>
 
-          <Link href='/destinations' className="inline-flex text-[#DA0C0C]  font-semibold items-center gap-0.5 text-sm">
+          <a href='https://www.westernairbahamas.com/' className="inline-flex text-[#DA0C0C]  font-semibold items-center gap-0.5 text-sm">
             Click here
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="size-3.75 translate-y-px">
               <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
             </svg>
-          </Link>
+          </a>
         </div>
         <div className="flex flex-col gap-2">
           <Image
@@ -299,8 +218,8 @@ export default function HomePage() {
             <span className="font-bold">Want to find more experiences</span>  <br />From local favorites to relaxing retreats we have it all
           </p>
 
-          <Link href='/destinations' className="inline-flex text-[#DA0C0C]  font-semibold items-center gap-0.5 text-sm">
-            Plan your trip
+          <Link href='/experiences' className="inline-flex text-[#DA0C0C]  font-semibold items-center gap-0.5 text-sm">
+            Click here
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="size-3.75 translate-y-px">
               <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
             </svg>
@@ -371,7 +290,7 @@ export default function HomePage() {
       </section>
       <section className="mt-15 xl:pl-40 md:pl-10 pl-6">
         <Carousel>
-          {stories.map((story) => (
+          {destinations.map((story) => (
             <StoryCard key={story.id} {...story} />
           ))}
         </Carousel>

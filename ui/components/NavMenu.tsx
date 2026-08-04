@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Compass, Lightbulb, MapPin, X } from "lucide-react";
+import { useTripContext } from "../context/TripContext";
 
 type NavMenuProps = {
   isOpen: boolean;
@@ -15,6 +16,8 @@ const navLinks = [
 ];
 
 export default function NavMenu({ isOpen, onClose }: NavMenuProps) {
+  const { open } = useTripContext();
+
   return (
     <div
       className={`fixed inset-0 z-50 transition-opacity duration-300 ${isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
@@ -56,13 +59,12 @@ export default function NavMenu({ isOpen, onClose }: NavMenuProps) {
 
         <div className="mt-auto flex flex-col gap-6">
           <div className="md:hidden">
-            <Link
-              href="/create-a-trip"
-              onClick={onClose}
+            <button
+              onClick={() => { onClose(); open(); }}
               className="block w-full rounded-full bg-black py-3 text-center font-semibold text-white"
             >
               Create a trip
-            </Link>
+            </button>
           </div>
 
           <div className="flex flex-col gap-2 text-sm text-gray-400 font-semibold">
