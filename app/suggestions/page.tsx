@@ -13,7 +13,7 @@ import {
 export default function DestinationsPage() {
   return (
     <main>
-      <section className="relative">
+      <section className="relative overflow-hidden">
         <Image
           src="/suggestions/suggestions.jpg"
           width={5359}

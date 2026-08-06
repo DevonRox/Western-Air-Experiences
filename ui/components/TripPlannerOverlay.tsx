@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { X } from "lucide-react";
 import { useTripContext } from "../context/TripContext";
 import ChatPanel from "./ChatPanel";
 import ItineraryPanel from "./ItineraryPanel";
 import FilterBar from "./FilterBar";
+
+const MapPanel = dynamic(() => import("./MapPanel"), { ssr: false });
 
 export default function TripPlannerOverlay() {
   const { isOpen, close, itinerary } = useTripContext();
@@ -26,7 +29,7 @@ export default function TripPlannerOverlay() {
       <div className="absolute inset-0 bg-black/40" onClick={close} />
 
       <div
-        className={`absolute inset-y-0 right-0 flex h-full w-full flex-col bg-white transition-transform duration-300 lg:w-[65%] rounded-l-md lg:max-w-[90vw] ${isOpen ? "translate-x-0" : "translate-x-full"
+        className={`absolute inset-y-0 right-0 flex h-full w-full flex-col bg-white transition-transform duration-300 lg:w-[65%] rounded-l-md lg:max-w-[1400px] ${isOpen ? "translate-x-0" : "translate-x-full"
           }`}
       >
         <div className="flex items-center justify-between gap-2 border-b border-gray-100 p-4">
@@ -58,8 +61,13 @@ export default function TripPlannerOverlay() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-hidden">
-          {activeTab === "chat" ? <ChatPanel /> : <ItineraryPanel />}
+        <div className="flex flex-1 overflow-hidden">
+          <div className="flex h-full w-full flex-col lg:w-1/2 lg:border-r lg:border-gray-100">
+            {activeTab === "chat" ? <ChatPanel /> : <ItineraryPanel />}
+          </div>
+          <div className="hidden lg:block lg:w-1/2">
+            <MapPanel />
+          </div>
         </div>
       </div>
     </div>

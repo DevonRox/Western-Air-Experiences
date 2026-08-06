@@ -19,7 +19,7 @@ import { adventure, romance, culture } from '../../lib/data/experiences';
 export default function Experiences() {
   return (
     <main>
-      <section className="relative">
+      <section className="relative overflow-hidden">
         <Image
           src="/experiences/experiences.jpg"
           width={4163}

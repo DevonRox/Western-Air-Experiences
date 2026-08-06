@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Minus, Plus, X } from "lucide-react";
 
 type WhoOverlayProps = {
@@ -31,8 +32,8 @@ export default function WhoOverlay({ isOpen, onClose, onUpdate }: WhoOverlayProp
 
   const travelerTotal = counts.adults + counts.children + counts.infants;
 
-  return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+  return createPortal(
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} aria-label="Close" className="rounded-full p-1 hover:bg-gray-100">
           <X className="size-5" />
@@ -83,6 +84,7 @@ export default function WhoOverlay({ isOpen, onClose, onUpdate }: WhoOverlayProp
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

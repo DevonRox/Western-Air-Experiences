@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { destinations } from '../../lib/data/destinations';
+
 
 export type ProposedStop = {
   name: string;
@@ -16,6 +18,8 @@ export type Stop = {
   id: string;
   name: string;
   description?: string;
+  lat?: number;
+  lng?: number;
 };
 
 export type Filters = {
@@ -123,10 +127,15 @@ export function TripProvider({ children }: { children: React.ReactNode }) {
 
   const addStop = useCallback(
     (stop: Omit<Stop, "id">) => {
-      setItinerary((prev) => [...prev, { ...stop, id: crypto.randomUUID() }]);
+      const match = destinations.find((d) => d.name.toLowerCase() === stop.name.toLowerCase());
+      setItinerary((prev) => [
+        ...prev,
+        { ...stop, id: crypto.randomUUID(), lat: match?.lat, lng: match?.lng },
+      ]);
     },
     [setItinerary]
   );
+
 
   const removeStop = useCallback(
     (id: string) => {

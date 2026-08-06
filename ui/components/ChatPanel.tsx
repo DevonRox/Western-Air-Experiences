@@ -71,7 +71,7 @@ export default function ChatPanel() {
       </div>
 
       <form onSubmit={handleSubmit} className="border-t border-gray-100 p-4">
-        <div>
+        <div className="relative">
           <input
             value={value}
             onChange={(e) => setValue(e.target.value)}
@@ -81,7 +81,7 @@ export default function ChatPanel() {
           <button
             type="submit"
             aria-label="Send message"
-            className="absolute bottom-7 right-8 flex size-8 items-center justify-center rounded-full bg-black text-white hover:bg-gray-800">
+            className="absolute bottom-4 right-4 flex size-8 items-center justify-center rounded-full bg-black text-white hover:bg-gray-800">
             <ArrowUp className="size-4" />
           </button>
         </div>

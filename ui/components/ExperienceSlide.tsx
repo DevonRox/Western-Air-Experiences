@@ -54,7 +54,7 @@ export function ExperiencesSlideReverse({
 }: ExperienceSlideProps) {
   return (
     <div className="grid gap-16 md:grid-cols-2 md:items-center">
-      <div className="flex flex-col gap-3">
+      <div className="order-2 flex flex-col gap-3 md:order-0">
         <p className="text-sm font-semibold text-gray-400">{eyebrow}</p>
         <h2 className="text-3xl font-bold md:text-4xl">{heading}</h2>
         <p className="font-semibold text-[#8E8E93]">{description}</p>
@@ -64,7 +64,7 @@ export function ExperiencesSlideReverse({
         </Link>
       </div>
 
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+      <div className="order-1 relative aspect-[4/3] overflow-hidden rounded-2xl md:order-0">
         <Image
           src={image}
           alt={imageAlt}

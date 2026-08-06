@@ -243,6 +243,7 @@ export default function HomePage() {
 
             <Button
               render={<Link href="/suggestions" />}
+              nativeButton={false}
               className="bg-white md:text-[14px] text-[12px] size-md text-black py-7 px-6 font-semibold rounded-sm"
             >
               Browse Suggestions

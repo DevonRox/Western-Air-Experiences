@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 type WhenOverlayProps = {
@@ -110,8 +111,8 @@ export default function WhenOverlay({ isOpen, onClose, onUpdate }: WhenOverlayPr
     );
   }
 
-  return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+  return createPortal(
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <div className="w-full max-w-3xl rounded-2xl bg-white p-8 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <button onClick={onClose} aria-label="Close" className="rounded-full p-1 hover:bg-gray-100">
@@ -152,6 +153,7 @@ export default function WhenOverlay({ isOpen, onClose, onUpdate }: WhenOverlayPr
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
