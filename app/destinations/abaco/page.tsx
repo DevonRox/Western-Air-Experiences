@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Carousel2 from '../../../ui/components/Carousel2'
 import { ExperienceSlide, ExperiencesSlideReverse } from '../../../ui/components/ExperienceSlide';
+import { montserrat } from '../../../ui/fonts';
 import { abacoRestaurants } from '../../../lib/data/restaurants';
 import { abacoHotels } from '../../../lib/data/hotels';
 import { ChevronRight } from "lucide-react";
@@ -50,7 +51,7 @@ export default function AbacoPage() {
       </section>
       <div className="grid gap-16 md:grid-cols-2 md:items-center mt-10 xl:px-40 md:px-10 px-12">
         <div className="order-2 flex flex-col gap-3 md:order-0">
-          <p className="text-sm font-semibold text-gray-400">
+          <p className="text-md font-[montserrat] font-medium text-[#8E8E93]">
             120 mile chain of
           </p>
           <h2 className="text-3xl font-bold md:text-4xl">
@@ -86,7 +87,7 @@ export default function AbacoPage() {
           />
         </div>
 
-        <div className="mt-6 xl:absolute xl:left-40 xl:right-40 xl:bottom-0 xl:mt-0 xl:max-w-md xl:rounded-tr-[10vw] xl:bg-white xl:p-8">
+        <div className="mt-6 xl:absolute xl:left-40 xl:right-40 xl:bottom-0 xl:mt-0 xl:max-w-md xl:rounded-tr-[7vw] xl:bg-white xl:p-8">
           <h2 className="text-2xl font-bold leading-tight xl:text-3xl">
             Explore the Catacombs
           </h2>

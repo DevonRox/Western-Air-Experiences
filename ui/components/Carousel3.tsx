@@ -76,7 +76,7 @@ export default function Carousel3({ slides }: Carousel3Props) {
           />
         </div>
 
-        <div className="mt-6 xl:absolute xl:inset-x-0 xl:bottom-0 xl:left-0 xl:mt-0 xl:max-w-md xl:rounded-tr-[10vw] xl:bg-white xl:p-8">
+        <div className="mt-6 xl:absolute xl:inset-x-0 xl:bottom-0 xl:left-0 xl:mt-0 xl:max-w-md xl:rounded-tr-[7vw] xl:bg-white xl:p-8">
           <h2 className="text-2xl font-bold leading-tight xl:text-3xl">
             {slide.heading}
           </h2>
