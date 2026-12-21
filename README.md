@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ✈️ Western Air Experiences
 
-## Getting Started
+An island-hopping trip planner for **Western Air**, a Bahamian airline. Travellers browse destinations across the Bahamas, then build an itinerary with an AI travel agent that only recommends routes Western Air actually flies.
 
-First, run the development server:
+> Client project built for Western Air. This is a frontend v1 prototype, and development is currently paused.
+
+## Features
+
+- **AI travel agent**: chat with a Claude-powered agent that streams its replies, looks up Western Air's real routes through tool calls, and suggests stops as cards you can add to your trip.
+- **Trip planner**: set where, when and who's travelling, build an itinerary stop by stop, and see it on an interactive map.
+- **PDF export**: download the finished itinerary.
+- **Destination guides**: Nassau, Exuma, Eleuthera, Abaco, Andros, Bimini, Cat Island, Grand Bahama and Fort Lauderdale, backed by curated data on hotels, restaurants and experiences.
+- **Curated suggestions**: ready-made trip ideas such as Exuma Sound.
+
+## How the AI agent works
+
+`app/api/chat/route.ts` runs a tool-use loop on the server:
+
+1. It sends the conversation to Claude along with the traveller's current itinerary, page and filters.
+2. Claude can call two tools:
+   - `find_western_air_route` looks up the airline's actual routes (Nassau is the hub), so the agent never invents flights.
+   - `propose_stops` shows suggestion cards. The traveller decides what to add.
+3. Tool results go back to the model for up to 6 rounds, and the text streams to the browser as NDJSON.
+
+The system prompt uses prompt caching, and the API key never leaves the server.
+
+## Tech stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Anthropic SDK · Leaflet + MapTiler · jsPDF · pnpm
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` file:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+ANTHROPIC_API_KEY=your-key
+NEXT_PUBLIC_MAPTILER_API_KEY=your-key
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then run:
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+and open http://localhost:3000.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/            routes: destinations, experiences, suggestions, api/chat
+lib/agent/      system prompt and tool definitions
+lib/data/       destinations, routes, hotels, restaurants, experiences
+lib/pdf/        itinerary PDF export
+ui/components/  chat panel, map, itinerary, trip planner overlays
+```
 
-## Deploy on Vercel
+## Planned
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Live flight availability through Western Air's KIU booking system
